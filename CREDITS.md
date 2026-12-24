@@ -1,33 +1,24 @@
-# Credits & Attribution
+# Credits
 
-These three skills are original writes by nyctocereusnicola, but their methods borrow heavily from three MIT-licensed open-source skill libraries. Credit where it is due:
+Written by nyctocereusnicola. The methods draw on three open-source skill libraries, all MIT licensed.
 
-## 1. coreyhaines31/marketingskills
+## coreyhaines31/marketingskills
 https://github.com/coreyhaines31/marketingskills (MIT)
 
-Used for:
-- Market sizing methodology: TAM/SAM/SOM definitions, top-down / bottom-up / search-led / competitor-led / channel-led triangulation, and the ">3x divergence means a broken assumption" rule.
-- Evidence hierarchy (first-party data down to weak proxies) and the "never present a single point estimate" presentation rule.
-- Competitor profiling evidence discipline: "not observed is not absent", "state what changed, not why", the Observed / Inferred / Implication layering.
-- Pricing and marketing-plan thinking that shaped the price-band and unit-economics sections.
+Market sizing: TAM/SAM/SOM definitions, the top-down, bottom-up, search-led, competitor-led and channel-led methods, and the rule that two methods differing by more than 3x point to a broken assumption. Also the evidence hierarchy and the rule that a single point estimate should not be presented without its assumptions. Competitor profiling practice: "not observed is not absent", "state what changed, not why", and the observed / inferred / implication split.
 
-## 2. ScrapeCreators/social-media-research-skills
+## ScrapeCreators/social-media-research-skills
 https://github.com/ScrapeCreators/social-media-research-skills (MIT)
 
-Used for:
-- Ad library teardown workflow (angle clustering, hooks, offers, CTAs, transcripts).
-- Comment mining taxonomy (questions, objections, complaints, buying intent, exact language).
-- Competitor social research workflow and outlier-rate ("baseline-aware") analysis.
-- ScrapeCreators endpoint paths and request patterns quoted in the data playbooks.
+Ad library teardown (angle clustering, hooks, offers, calls to action, transcripts); comment mining categories (questions, objections, complaints, buying intent, exact wording); competitor social research and the outlier-rate approach; ScrapeCreators endpoint paths used in the data playbooks.
 
-## 3. Panniantong/Agent-Reach
+## Panniantong/Agent-Reach
 https://github.com/Panniantong/Agent-Reach (MIT)
 
-Used for:
-- The retrieval layer: Exa web search, Jina Reader, Xiaohongshu / Reddit / X / YouTube command patterns referenced in the skill docs.
+Retrieval commands referenced in the skill docs: Exa web search, Jina Reader, and the Xiaohongshu, Reddit, X and YouTube command patterns.
 
 ---
 
-No source code was copied. Frameworks and methods were adapted and rewritten into the three skills in this repository. All three upstream repositories are MIT-licensed; if you reuse this repository, keep this notice together with the LICENSE file.
+No source code was copied. Frameworks were rewritten for these skills. All three upstream repositories are MIT licensed; keep this notice with the LICENSE file if you reuse this repository.
 
-Other tools referenced by name only (ScrapeCreators API, DataForSEO, Google Trends, platform ad libraries) belong to their respective owners.
+Other tools named in the docs (ScrapeCreators API, DataForSEO, Google Trends, platform ad libraries) belong to their respective owners.

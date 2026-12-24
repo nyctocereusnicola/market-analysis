@@ -1,70 +1,64 @@
 # market-analysis
 
-**A single-market entry skill for AI agents — five gates, one verdict: `GO` / `CONDITIONAL GO` / `NO-GO` / `INSUFFICIENT DATA`.**
+Market entry analysis for AI agents. Give it one market and one category; it checks five gates and returns a verdict: `GO`, `CONDITIONAL GO`, `NO-GO`, or `INSUFFICIENT DATA`.
 
 English | [简体中文](README.zh-CN.md)
 
-Part of a three-skill family: **market-analysis** · [brand-analysis](https://github.com/nyctocereusnicola/brand-analysis) · [competitor-analysis](https://github.com/nyctocereusnicola/competitor-analysis)
+Other skills in this set: [brand-analysis](https://github.com/nyctocereusnicola/brand-analysis) · [competitor-analysis](https://github.com/nyctocereusnicola/competitor-analysis)
 
-Built for WorkBuddy / Claude Code / Codex and other agents that support the [Agent Skills](https://agentskills.io) spec.
+Works with WorkBuddy, Claude Code, Codex and any agent that follows the [Agent Skills](https://agentskills.io) spec.
 
----
+## How it works
 
-## What it answers
+Five gates, in order. Each one ends in PASS, CONDITIONAL or FAIL.
 
-Should a company enter **this market × this category** — and can it pay back?
-
-It works through five gates in order and returns a verdict, a scoreboard, the one killer assumption to test, and a fallback for every gate that fails:
-
-| Gate | Question | What it checks |
+| Gate | Question | Checks |
 |---|---|---|
-| **G1** Market size & growth | Is it big enough and still growing? | TAM/SAM/SOM (top-down × bottom-up), 3–5y CAGR, demand & supply volume, penetration |
-| **G2** Willingness to pay & CAC | Will customers pay for the pain, and does acquisition math work? | price bands, decision chain, purchase behaviour, contribution margin, CAC, LTV, payback |
-| **G3** Competitive position | Is there a spot I can stand in? | CR3/CR5, rival profiles, failure cases, barriers, white space |
-| **G4** Policy & compliance | Is there a veto item? | licensing, foreign ownership, certifications, labelling, tariffs, sanctions |
-| **G5** Entry cost & payback | Can I get in, and does it pay back in time? | start-up cost, break-even, bear/base/bull scenarios, exit cost |
+| **G1** Market size and growth | Is the market big enough, and still growing? | TAM/SAM/SOM, 3–5 year CAGR, demand and supply volume, penetration |
+| **G2** Willingness to pay and CAC | Will buyers pay, and does acquisition pay for itself? | price bands, decision chain, purchase behaviour, contribution margin, CAC, LTV, payback |
+| **G3** Competitive position | Is there room for us? | CR3/CR5, rival profiles, failed entrants, barriers, white space |
+| **G4** Policy and compliance | Is anything barred outright? | licences, foreign ownership, certifications, labelling, tariffs, sanctions |
+| **G5** Cost and payback | Can we get in, and when does the money come back? | start-up cost, break-even, three scenarios, exit cost |
 
-**Verdict logic (deterministic):** any FAIL → NO-GO · G4 FAIL → immediate NO-GO (before economics) · no FAIL and ≥2 CONDITIONAL → CONDITIONAL GO + a 90-day validation sprint · all PASS → GO · a gate that cannot be judged → INSUFFICIENT DATA.
+The verdict follows from the gates:
 
----
+- any FAIL: NO-GO
+- G4 FAIL: NO-GO, decided before economics are discussed
+- no FAIL, two or more CONDITIONAL: CONDITIONAL GO, with a 90-day validation sprint
+- all PASS: GO
+- a gate that cannot be judged: INSUFFICIENT DATA
 
-## What makes it different
+## What goes into the report
 
-- **Verdict first, no "all five dimensions look good".** A report that ends that way has not made a decision. Every gate gets PASS / CONDITIONAL / FAIL, and every FAIL comes with a way back in ("if you don't stop here, here is how to make it work").
-- **Every number carries its receipt.** `[Confirmed]` / `[Inferred]` / `[Uncertain]` / `[Gap]`, plus source and date. No figure from model memory.
-- **Ranges, not fake precision.** TAM/SAM/SOM are triangulated top-down vs bottom-up; a >3× divergence means a broken assumption to find, not two numbers to average.
-- **Policy is a veto, not background.** For cross-border markets, compliance is checked before economics — whether it's an entry barrier or a deal-breaker.
-- **A killer assumption is mandatory.** If only one thing can be tested before committing, say which one, how, how much, how long — and the kill criteria.
+- Every figure is tagged `[Confirmed]`, `[Inferred]`, `[Uncertain]` or `[Gap]`, with source and date. Missing data is recorded as a gap, not filled in.
+- Market size is estimated two ways, top-down and bottom-up. If the two differ by more than 3×, the skill looks for the assumption that is off before it puts a number in the report.
+- Each judgement carries its evidence and a confidence level.
+- Every FAIL has to carry a way back in: what would have to change, what it costs to test, and how likely it is to work.
+- The report names one killer assumption: the claim that, if wrong, overturns the verdict, plus how to test it and the result that would mean stop.
 
----
-
-## When it triggers
+## When to use it
 
 - "Is the Saudi baby-diaper market worth entering?"
 - "Size TAM/SAM/SOM for skincare in Indonesia"
 - "Market entry assessment for [country] [category]"
-- 中文：「这个市场能不能进」「市场规模 / 市场调研」「这个国家某品类值不值得做」「TAM/SAM/SOM」
+- 中文：「这个市场能不能进」「市场规模」「这个国家某品类值不值得做」
 
----
-
-## What's inside
+## Contents
 
 ```
 market-analysis/
-├── SKILL.md                  workflow: lock scope → three-ring data collection → 5 gates → verdict → report
+├── SKILL.md                  workflow: scope → data collection → five gates → verdict → report
 ├── references/
-│   ├── methodology.md        gate rubrics, formulas (TAM/SAM/SOM, CAC/LTV, CR3/HHI), thresholds, anti-patterns
-│   ├── data-sources.md       source directory by region, compliance checklist, platform matrix, query patterns
-│   └── report-template.md    report skeleton (verdict box + scoreboard + five sections + sources)
+│   ├── methodology.md        gate rubrics, formulas (TAM/SAM/SOM, CAC/LTV, CR3/HHI), thresholds, common mistakes
+│   ├── data-sources.md       source directory by region, compliance checklist, platform matrix, search patterns
+│   └── report-template.md    report skeleton
 └── scripts/
-    └── gate_verdict.py       deterministic scoreboard & verdict from JSON
+    └── gate_verdict.py       scoreboard and verdict from a JSON file
 ```
-
----
 
 ## Install
 
-1. Copy the `market-analysis/` folder into your agent's skills directory:
+Copy the `market-analysis/` folder into your agent's skills directory:
 
 | Agent | User-wide | Per project |
 |---|---|---|
@@ -72,29 +66,25 @@ market-analysis/
 | **Claude Code** | `~/.claude/skills/` | `.claude/skills/` |
 | **Codex / other Agent Skills agents** | see your agent's docs | same pattern |
 
-2. Reload skills. Ask in plain language, or call `/market-analysis`.
+Reload the skills, then ask in plain language or call `/market-analysis`.
 
 ### Optional data layer
 
-This repo ships Markdown and one Python script — **no API keys, no credentials**. It runs on built-in web search out of the box. For live social data it references two optional companion skill sets (install separately):
+This repo is Markdown and one Python script. It holds no API keys and needs none: built-in web search is enough to run. For live social data it refers to two companion skills, installed separately:
 
-- `agent-reach` — web search, page reading, Xiaohongshu / Reddit / X / YouTube retrieval
-- `scrapecreators-api` — social platform APIs (set `SCRAPECREATORS_API_KEY` yourself)
+- `agent-reach`: web search, page reading, Xiaohongshu, Reddit, X, YouTube
+- `scrapecreators-api`: social platform APIs (you supply `SCRAPECREATORS_API_KEY`)
 
-Missing companions never block a run: the skill records a data gap instead of guessing.
-
----
+If a companion is not installed, the skill records a data gap instead of guessing.
 
 ## The verdict script
 
-`gate_verdict.py` turns five gate judgments into a scoreboard and a consistent verdict.
+`gate_verdict.py` turns five gate judgements into a scoreboard and a verdict with the same rules as the skill.
 
 ```bash
 python scripts/gate_verdict.py --demo
 python scripts/gate_verdict.py input.json --out verdict.md
 ```
-
-Minimal input:
 
 ```json
 {
@@ -108,23 +98,19 @@ Minimal input:
     "G4": {"verdict": "PASS", "confidence": "high", "evidence": "SASO/SFDA route available"},
     "G5": {"verdict": "PASS", "confidence": "medium", "evidence": "payback ~14 months"}
   },
-  "killer_assumption": "If CAC exceeds SAR 60, unit economics breaks"
+  "killer_assumption": "If CAC exceeds SAR 60, unit economics do not hold"
 }
 ```
 
-Accepts `PASS` / `CONDITIONAL` / `FAIL` / `UNKNOWN` (and a few synonyms). Output: markdown scoreboard that lists FAIL items with a blank fallback row and CONDITIONAL items with validation slots.
+Values accepted: `PASS`, `CONDITIONAL`, `FAIL`, `UNKNOWN`, plus a few common synonyms.
 
----
+## Output language
 
-## Output & language
-
-Skill instructions are written in Chinese with English technical terms (TAM, SAM, CAGR, CAC, LTV…) — the author's daily working style. Reports can be delivered in Chinese, or **English-first with Chinese alongside** for client-facing use.
-
----
+Skill instructions are written in Chinese with English technical terms, matching how the author works day to day. Reports can be delivered in Chinese, or in English with Chinese alongside for client use.
 
 ## Credits
 
-Methods adapted from three MIT-licensed open-source skill libraries: [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills), [ScrapeCreators/social-media-research-skills](https://github.com/ScrapeCreators/social-media-research-skills), [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach). See [CREDITS.md](CREDITS.md).
+Methods adapted from three MIT-licensed skill libraries: [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills), [ScrapeCreators/social-media-research-skills](https://github.com/ScrapeCreators/social-media-research-skills), [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach). Details in [CREDITS.md](CREDITS.md).
 
 ## License
 

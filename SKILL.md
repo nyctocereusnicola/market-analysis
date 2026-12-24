@@ -1,6 +1,6 @@
 ---
 name: market-analysis
-description: "Single-market analysis for one market x one category: sizes TAM/SAM/SOM, checks growth, customer willingness to pay and CAC, competitive concentration, policy/compliance veto, entry cost and payback, then returns a GO / CONDITIONAL GO / NO-GO verdict with the one killer assumption to test. Use when asked 'is this market worth entering', market sizing, market entry assessment, 市场规模, 市场调研, 这个市场能不能进, 某个国家或地区某品类值不值得做, TAM/SAM/SOM, 市场进入评估, 单一市场分析. Not for brand or category diagnosis (use brand-analysis) or competitor teardown (use competitor-analysis)."
+description: "Single-market, single-category entry analysis. Checks market size and growth, willingness to pay and CAC, competitive position, policy and compliance, and payback; returns GO / CONDITIONAL GO / NO-GO with the one assumption to test first. Use for market sizing, market entry assessment, and queries such as 市场规模, 市场调研, 这个市场能不能进, 某个国家或地区某品类值不值得做, TAM/SAM/SOM, 市场进入评估, 单一市场分析. Not for brand or category diagnosis (brand-analysis) or competitor teardown (competitor-analysis)."
 agent_created: true
 ---
 
